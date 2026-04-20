@@ -1,0 +1,21 @@
+<div class="container">
+  <h2>Editar Usuário</h2>
+  <form [formGroup]="editForm" (ngSubmit)="saveEdit()">
+    <div class="name-field">
+      <label for="name-input">Nome:</label>
+      <input type="text" formControlName="name" class="name-input" />
+    </div>
+    <div class="email-field">
+      <label for="email-input">Email:</label>
+      <input type="text" formControlName="email" class="email-input" />
+    </div>
+    <div class="age-field">
+      <label for="age-input">Idade:</label>
+      <input type="number" formControlName="age" class="age-input" />
+    </div>
+    <div class="btn-field">
+      <button type="submit" class="btn-edit">Editar</button>
+      <button type="submit" class="btn-return">Voltar</button>
+    </div>
+  </form>
+</div>

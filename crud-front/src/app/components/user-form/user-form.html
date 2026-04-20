@@ -1,0 +1,16 @@
+<form class="container" [formGroup]="form" (ngSubmit)="saveUser()">
+  <h1>Cadastro</h1>
+  <div class="name-column">
+    <label for="name">Nome:</label>
+    <input type="text" id="name" formControlName="name" />
+  </div>
+  <div class="email-column">
+    <label for="email">Email:</label>
+    <input type="text" id="email" formControlName="email" />
+  </div>
+  <div class="age-column">
+    <label for="age">Idade:</label>
+    <input type="number" id="age" formControlName="age" />
+  </div>
+  <button type="submit">Cadastrar</button>
+</form>

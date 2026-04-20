@@ -1,0 +1,29 @@
+<div class="container">
+  <h1>Usuários Cadastrados</h1>
+  <ul>
+    @if (users.length != 0) {
+      @for (user of users; track user) {
+        <li>
+          <div class="info-column">
+            <p class="name">Nome: {{ user.name }}</p>
+            <p>Idade: {{ user.age }}</p>
+          </div>
+          <div class="email-column">
+            <p>Email: {{ user.email }}</p>
+          </div>
+          <div class="btn-column">
+            <button type="submit" class="btn-edit" (click)="openEditWindow(user)">Editar</button>
+            <button type="submit" class="btn-delete" (click)="deleteUser(user._id)">Deletar</button>
+          </div>
+        </li>
+      }
+    } @else {
+      <p class="non-user-paragraph">Não há usuários cadastrados</p>
+    }
+  </ul>
+</div>
+@if (selectedUserForEdit) {
+  <div class="modal-overlay">
+    <app-edit-user [user]="selectedUserForEdit" (close)="closeEditWindow()"> </app-edit-user>
+  </div>
+}
