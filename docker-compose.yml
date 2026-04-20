@@ -1,0 +1,34 @@
+version: "3.8"
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: crud-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build: ./crud-backend-node
+    container_name: crud-backend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./crud-backend-node/.env
+    depends_on:
+      - mongodb
+
+  frontend:
+    build: ./crud-front
+    container_name: crud-frontend
+    ports:
+      - "4200:4200"
+    depends_on:
+      - backend
+
+    volumes:
+      - ./crud-front/src:/app/src
+
+volumes:
+  mongo_data:
